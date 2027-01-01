@@ -1,3 +1,1 @@
-{ "name": "family-album", "version": "1.0.0", "private": true, "type": "module",
-  "scripts": { "build": "node build.mjs" },
-  "dependencies": { "@fontsource/atkinson-hyperlegible": "^5", "@netlify/blobs": "^11" } }
+{"name":"family-album","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"@fontsource/atkinson-hyperlegible":"^5","@fontsource/yesteryear":"^6.0.0","@netlify/blobs":"^11"}}

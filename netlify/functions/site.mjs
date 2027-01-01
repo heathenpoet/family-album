@@ -10,7 +10,7 @@ export default async (req, context) => {
 };
 async function route(req, context) {
   const url = new URL(req.url), path = url.pathname, m = req.method, read = m === 'GET' || m === 'HEAD', me = await who(req), role = me?.role;
-  if (path === '/font400.woff2' || path === '/font700.woff2') return reply(Buffer.from(files[path.slice(1)].body, 'base64'), 200, { 'content-type': 'font/woff2', 'cache-control': 'public, max-age=31536000, immutable' });
+  if (['/font400.woff2', '/font700.woff2', '/title.woff2'].includes(path)) return reply(Buffer.from(files[path.slice(1)].body, 'base64'), 200, { 'content-type': 'font/woff2', 'cache-control': 'public, max-age=31536000, immutable' });
   if (!read && !ours(req)) return no(400, 'bad');
   // Setting the passwords: the admin, or the owner of the Netlify account while the site is restricted to them
   const owner = !!context.user; if (path === '/setup' && read) return role === 'admin' || owner ? page('setup.html', (await auth(true)) ? 'change' : 'first') : page('login.html', '', 401);

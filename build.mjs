@@ -5,4 +5,5 @@ const files = {}, add = (n, body, type) => files[n] = { body, type, tag: createH
 for (const n of ['login.html', 'setup.html', 'index.html']) add(n, read('app/' + n, 'utf8'), 'text/html; charset=utf-8');
 for (const n of ['detect.js', 'search.js', 'zip.js', 'faces.js', 'live.js']) add(n, read('app/' + n, 'utf8'), 'text/javascript; charset=utf-8');
 for (const w of [400, 700]) add(`font${w}.woff2`, read(`node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-${w}-normal.woff2`).toString('base64'), 'font');
+add('title.woff2', read('node_modules/@fontsource/yesteryear/files/yesteryear-latin-400-normal.woff2').toString('base64'), 'font');
 mkdirSync('netlify/lib', { recursive: true }); write('netlify/lib/assets.mjs', 'export const files = ' + JSON.stringify(files) + ';\n');
